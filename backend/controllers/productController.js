@@ -28,3 +28,19 @@ exports.getSingleProduct = async (req, res, next) => {
         })
     }
 }
+// Create Product API - /api/v1/products
+exports.createProduct = async (req, res, next) => {
+    try {
+        const product = await ProductModel.create(req.body);
+
+        res.status(201).json({
+            success: true,
+            product
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
